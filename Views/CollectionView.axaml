@@ -1,0 +1,167 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MyProjectBase.ViewModels"
+             xmlns:model="using:MyProjectBase.Models"
+             xmlns:mi="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="650"
+             x:Class="MyProjectBase.Views.CollectionView"
+             x:DataType="vm:CollectionViewModel"
+             x:Name="Collection">
+
+    <ScrollViewer Background="#F0FDF4">
+        <StackPanel Margin="24" Spacing="20">
+
+            <!-- BLOC 1 : Image + Boutons d'action -->
+            <Border Background="White" CornerRadius="16" BoxShadow="0 4 16 0 #20000000" Padding="24">
+                <Grid ColumnDefinitions="1.2*,*">
+
+                    <!-- Texte + boutons -->
+                    <StackPanel Grid.Column="0" Spacing="20" VerticalAlignment="Center">
+                        <StackPanel Spacing="6">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <mi:MaterialIcon Kind="Sprout" Width="28" Height="28"
+                                                 Foreground="#2E7D32" VerticalAlignment="Center"/>
+                                <TextBlock Text="Bienvenue dans notre épicerie"
+                                           FontSize="24" FontWeight="Bold" Foreground="#2E7D32"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <TextBlock Text="Gérez vos produits frais facilement."
+                                       FontSize="14" Foreground="#777"/>
+                        </StackPanel>
+
+                        <!-- Boutons action -->
+                        <Grid ColumnDefinitions="*,*,*">
+                            <StackPanel Grid.Column="0" HorizontalAlignment="Center" Spacing="8">
+                                <Button Command="{Binding GoToFormCommand}"
+                                        Background="Transparent" BorderThickness="0"
+                                        HorizontalAlignment="Center">
+                                    <Image Source="/Assets/plus.png" Width="60" Height="60"/>
+                                </Button>
+                                <TextBlock Text="Ajouter" HorizontalAlignment="Center"
+                                           FontSize="13" Foreground="#2E7D32" FontWeight="SemiBold"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" HorizontalAlignment="Center" Spacing="8">
+                                <Button Command="{Binding ImportCsvCommand}"
+                                        IsEnabled="{Binding !IsBusy}"
+                                        Background="Transparent" BorderThickness="0"
+                                        HorizontalAlignment="Center">
+                                    <Image Source="/Assets/csv.png" Width="60" Height="60"/>
+                                </Button>
+                                <TextBlock Text="Charger CSV" HorizontalAlignment="Center"
+                                           FontSize="13" Foreground="#2E7D32" FontWeight="SemiBold"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2" HorizontalAlignment="Center" Spacing="8">
+                                <Button Command="{Binding ExportCsvCommand}"
+                                        IsEnabled="{Binding !IsBusy}"
+                                        Background="Transparent" BorderThickness="0"
+                                        HorizontalAlignment="Center">
+                                    <Image Source="/Assets/diskette.png" Width="60" Height="60"/>
+                                </Button>
+                                <TextBlock Text="Exporter CSV" HorizontalAlignment="Center"
+                                           FontSize="13" Foreground="#2E7D32" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- Image -->
+                    <Image Grid.Column="1" Source="/Assets/page-home.png"
+                           Stretch="Uniform" Margin="10"/>
+
+                </Grid>
+            </Border>
+
+            <!-- Message retour succès -->
+            <Border Background="#E8F5E9" CornerRadius="10" Padding="14,10"
+                    IsVisible="{Binding ShowSuccess}">
+                <TextBlock Text="{Binding StatusMessage}" FontSize="13" FontWeight="SemiBold"
+                           Foreground="#2E7D32" HorizontalAlignment="Center"/>
+            </Border>
+
+            <!-- Message retour erreur -->
+            <Border Background="#FFEBEE" CornerRadius="10" Padding="14,10"
+                    IsVisible="{Binding ShowError}">
+                <TextBlock Text="{Binding StatusMessage}" FontSize="13" FontWeight="SemiBold"
+                           Foreground="#C62828" HorizontalAlignment="Center"/>
+            </Border>
+
+            <!-- Spinner chargement -->
+            <Border Background="White" CornerRadius="12" Padding="16"
+                    IsVisible="{Binding IsBusy}">
+                <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
+                    <ProgressBar IsIndeterminate="True" Width="200" Foreground="#2E7D32"/>
+                    <TextBlock Text="Chargement en cours..." VerticalAlignment="Center"
+                               Foreground="#2E7D32" FontSize="13"/>
+                </StackPanel>
+            </Border>
+
+            <!-- BLOC 2 : Graphique -->
+            <Border Background="White" CornerRadius="16" BoxShadow="0 4 16 0 #20000000" Padding="20">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Répartition par catégorie" FontSize="16"
+                               FontWeight="SemiBold" Foreground="#1A1A2E"/>
+                    <lvc:PieChart Series="{Binding Series}" Height="220" LegendPosition="Right"/>
+                </StackPanel>
+            </Border>
+
+            <!-- BLOC 3 : Aperçu produits -->
+            <Border Background="White" CornerRadius="16" BoxShadow="0 4 16 0 #20000000" Padding="20">
+                <StackPanel Spacing="14">
+                    <TextBlock Text="Produits récents" FontSize="16"
+                               FontWeight="SemiBold" Foreground="#1A1A2E"/>
+
+                    <ItemsControl ItemsSource="{Binding PreviewProducts}" x:Name="PreviewList">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="model:Product">
+                                <Border Background="#F9F9F9" CornerRadius="10"
+                                        Margin="0,0,12,12" Padding="10" Width="340">
+                                    <Grid ColumnDefinitions="Auto,*" Height="110">
+                                        <Button Grid.Column="0"
+                                                Command="{Binding ((vm:CollectionViewModel)DataContext).GoToDetailsCommand, ElementName=Collection}"
+                                                CommandParameter="{Binding}"
+                                                Background="Transparent" BorderThickness="0" Padding="0">
+                                            <Image Width="110" Height="110"
+                                                   Stretch="UniformToFill"
+                                                   Source="{Binding PictureBitmap}"/>
+                                        </Button>
+                                        <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Spacing="4">
+                                            <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="15"
+                                                       Foreground="#1A1A2E"/>
+                                            <TextBlock Text="{Binding Category}" FontSize="13" Foreground="#4CAF50"/>
+                                            <TextBlock Text="{Binding Price, StringFormat={}{0:F2} €}"
+                                                       FontSize="13" Foreground="#F5A623" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding Description}" FontSize="11"
+                                                       Foreground="#777" TextTrimming="CharacterEllipsis"
+                                                       MaxLines="1"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <Button Command="{Binding GoToListCommand}"
+                            Background="#2E7D32" Foreground="White"
+                            CornerRadius="10" Padding="20,10"
+                            HorizontalAlignment="Left">
+                        <TextBlock Text="Voir tous les produits" FontWeight="SemiBold"/>
+                    </Button>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Version 4.0" FontSize="12" Foreground="#9E9E9E"
+                       HorizontalAlignment="Center" Margin="0,0,0,8"/>
+
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

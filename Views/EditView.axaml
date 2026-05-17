@@ -1,0 +1,96 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MyProjectBase.ViewModels"
+             xmlns:mi="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
+             x:Class="MyProjectBase.Views.EditView"
+             x:DataType="vm:EditViewModel">
+
+    <ScrollViewer Background="#F0FDF4">
+        <StackPanel Margin="24" Spacing="20">
+
+            <!-- Bouton retour -->
+            <Button Command="{Binding BackCommand}"
+                    Background="Transparent" Foreground="#2E7D32" Padding="0">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <mi:MaterialIcon Kind="ArrowLeft" Width="20" Height="20" Foreground="#2E7D32"/>
+                    <TextBlock Text="Retour" FontSize="14" Foreground="#2E7D32"/>
+                </StackPanel>
+            </Button>
+
+            <Border Background="White" CornerRadius="20"
+                    BoxShadow="0 4 16 0 #20000000" Padding="28">
+                <StackPanel Spacing="16">
+
+                    <TextBlock Text="Modifier le produit" FontSize="22" FontWeight="Bold"
+                               Foreground="#2E7D32" HorizontalAlignment="Center"/>
+
+                    <!-- Nom -->
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Nom *" FontSize="13" Foreground="#6B7280" FontWeight="SemiBold"/>
+                        <TextBox Text="{Binding Name}" Watermark="Nom du produit"/>
+                        <TextBlock Text="{Binding NameError}" Foreground="Red" FontSize="12"
+                                   IsVisible="{Binding NameError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                    </StackPanel>
+
+                    <!-- Catégorie -->
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Catégorie *" FontSize="13" Foreground="#6B7280" FontWeight="SemiBold"/>
+                        <ComboBox ItemsSource="{Binding Categories}"
+                                  SelectedItem="{Binding Category}"
+                                  PlaceholderText="Choisir..."
+                                  HorizontalAlignment="Stretch"/>
+                        <TextBlock Text="{Binding CategoryError}" Foreground="Red" FontSize="12"
+                                   IsVisible="{Binding CategoryError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                    </StackPanel>
+
+                    <!-- Prix -->
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Prix (€)" FontSize="13" Foreground="#6B7280" FontWeight="SemiBold"/>
+                        <NumericUpDown Value="{Binding Price}" Minimum="0" Maximum="9999"
+                                       Increment="0.5" FormatString="F2"/>
+                        <TextBlock Text="{Binding PriceError}" Foreground="Red" FontSize="12"
+                                   IsVisible="{Binding PriceError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                    </StackPanel>
+
+                    <!-- Description -->
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Description *" FontSize="13" Foreground="#6B7280" FontWeight="SemiBold"/>
+                        <TextBox Text="{Binding Description}" Watermark="Description du produit..."
+                                 AcceptsReturn="True" Height="80"/>
+                        <TextBlock Text="{Binding DescriptionError}" Foreground="Red" FontSize="12"
+                                   IsVisible="{Binding DescriptionError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                    </StackPanel>
+
+                    <!-- Image -->
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Image (nom du fichier)" FontSize="13" Foreground="#6B7280" FontWeight="SemiBold"/>
+                        <TextBox Text="{Binding Picture}" Watermark="Ex: tomate.jpg"/>
+                    </StackPanel>
+
+                    <!-- Message retour -->
+                    <Border Background="#FFF3E0" CornerRadius="8" Padding="12,8"
+                            IsVisible="{Binding StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                        <TextBlock Text="{Binding StatusMessage}" FontSize="13"
+                                   Foreground="#E65100" TextWrapping="Wrap"/>
+                    </Border>
+
+                    <!-- Bouton sauvegarder -->
+                    <Button Command="{Binding SaveCommand}"
+                            IsEnabled="{Binding !IsBusy}"
+                            HorizontalAlignment="Stretch"
+                            Background="#388E3C" Foreground="White"
+                            CornerRadius="12" Padding="0,14" Margin="0,8,0,0">
+                        <TextBlock Text="Sauvegarder" FontSize="15" FontWeight="Bold"
+                                   HorizontalAlignment="Center"/>
+                    </Button>
+
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

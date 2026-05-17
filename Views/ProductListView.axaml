@@ -1,0 +1,131 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MyProjectBase.ViewModels"
+             xmlns:model="using:MyProjectBase.Models"
+             xmlns:mi="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
+             x:Class="MyProjectBase.Views.ProductListView"
+             x:DataType="vm:ProductListViewModel"
+             x:Name="ProductList">
+
+    <Grid RowDefinitions="Auto,*" Background="#F5F5F5">
+
+        <!-- En-tête : titre + scanner + recherche -->
+        <Border Grid.Row="0" Background="White" Padding="20,16"
+                BoxShadow="0 1 4 0 #20000000" Margin="0,0,0,12">
+            <StackPanel Spacing="16">
+
+                <!-- Titre -->
+                <TextBlock Text="Tous les produits"
+                           FontSize="22" FontWeight="Bold"
+                           Foreground="#2E7D32" HorizontalAlignment="Center"/>
+
+                <!-- Scanner + Ou + Champ ID -->
+                <StackPanel Orientation="Horizontal" Spacing="20" HorizontalAlignment="Center">
+
+                    <!-- Bouton Scanner -->
+                    <Button Command="{Binding ToggleScannerCommand}"
+                            Background="Transparent"
+                            BorderBrush="#2E7D32" BorderThickness="2"
+                            CornerRadius="12" Padding="16,8"
+                            Width="130" Height="60">
+                        <StackPanel Orientation="Vertical" Spacing="4" HorizontalAlignment="Center">
+                            <Image Source="/Assets/qrcode.png" Width="24" Height="24"
+                                   HorizontalAlignment="Center"/>
+                            <TextBlock Text="Scan" FontSize="14" FontWeight="Bold"
+                                       Foreground="#2E7D32" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Ou -->
+                    <TextBlock Text="Ou" FontSize="18" FontWeight="Bold"
+                               VerticalAlignment="Center" Foreground="Black"/>
+
+                    <!-- Champ ID -->
+                    <Border BorderBrush="#2E7D32" BorderThickness="2"
+                            CornerRadius="10" Background="White"
+                            Width="200" Height="55" Padding="10,0">
+                        <TextBox Text="{Binding SearchText}"
+                                 Watermark="Nom, catégorie ou ID..."
+                                 Background="Transparent" BorderThickness="0"
+                                 FontSize="14" VerticalAlignment="Center"/>
+                    </Border>
+
+                </StackPanel>
+
+                <!-- Statut scanner -->
+                <TextBlock Text="{Binding ScanStatus}" FontSize="12"
+                           Foreground="#2E7D32" HorizontalAlignment="Center"/>
+
+                <!-- Bouton Rechercher -->
+                <Button Command="{Binding SearchCommand}"
+                        HorizontalAlignment="Center"
+                        Background="#2E7D32" Foreground="White"
+                        CornerRadius="12" Padding="40,12"
+                        FontSize="16" FontWeight="Bold">
+                    <TextBlock Text="Rechercher"/>
+                </Button>
+
+                <!-- Spinner chargement -->
+                <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}"
+                             Foreground="#2E7D32" Height="4" CornerRadius="2"/>
+
+                <!-- Message erreur -->
+                <Border Background="#FFEBEE" CornerRadius="8" Padding="12,8"
+                        IsVisible="{Binding StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                    <TextBlock Text="{Binding StatusMessage}" FontSize="13"
+                               Foreground="#C62828" HorizontalAlignment="Center" TextWrapping="Wrap"/>
+                </Border>
+
+            </StackPanel>
+        </Border>
+
+        <!-- Liste produits -->
+        <ScrollViewer Grid.Row="1">
+            <Border Background="White" Margin="12" CornerRadius="16"
+                    BoxShadow="0 2 8 0 #15000000" Padding="16">
+                <ItemsControl ItemsSource="{Binding MyObservableProducts}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="model:Product">
+                            <Border Background="#F9F9F9" CornerRadius="10"
+                                    Margin="0,0,12,12" Padding="10" Width="340">
+                                <Grid ColumnDefinitions="Auto,*" Height="110">
+
+                                    <Button Grid.Column="0"
+                                            Command="{Binding ((vm:ProductListViewModel)DataContext).GoToDetailsCommand, ElementName=ProductList}"
+                                            CommandParameter="{Binding}"
+                                            Background="Transparent" BorderThickness="0" Padding="0">
+                                        <Image Source="{Binding PictureBitmap}" Width="110" Height="110"
+                                               Stretch="UniformToFill"/>
+                                    </Button>
+
+                                    <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Spacing="4">
+                                        <TextBlock Text="{Binding Name, StringFormat='Nom: {0}'}"
+                                                   FontWeight="Bold" FontSize="15" Foreground="#1A1A2E"/>
+                                        <TextBlock Text="{Binding Category, StringFormat='Catégorie: {0}'}"
+                                                   FontSize="13" Foreground="#4CAF50"/>
+                                        <TextBlock Text="{Binding Price, StringFormat='Prix: {0:F2} €'}"
+                                                   FontSize="13" Foreground="#F5A623" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding Description, StringFormat='Description: {0}'}"
+                                                   FontSize="11" Foreground="#777"
+                                                   TextTrimming="CharacterEllipsis" MaxLines="1"/>
+                                    </StackPanel>
+
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Border>
+        </ScrollViewer>
+
+    </Grid>
+
+</UserControl>

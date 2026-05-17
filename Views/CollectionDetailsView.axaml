@@ -1,0 +1,93 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MyProjectBase.ViewModels"
+             xmlns:mi="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="500"
+             x:Class="MyProjectBase.Views.CollectionDetailsView"
+             x:DataType="vm:CollectionDetailsViewModel">
+
+    <ScrollViewer Background="#F4F6F9">
+        <StackPanel Margin="24" Spacing="20">
+
+            <!-- Bouton retour -->
+            <Button Command="{Binding BackCommand}"
+                    Background="Transparent" Foreground="#2E7D32" Padding="0">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <mi:MaterialIcon Kind="ArrowLeft" Width="20" Height="20" Foreground="#2E7D32"/>
+                    <TextBlock Text="Retour" FontSize="14" Foreground="#2E7D32"/>
+                </StackPanel>
+            </Button>
+
+            <!-- Image produit -->
+            <Image Source="{Binding MyProduct.PictureBitmap}"
+                   Height="200" Stretch="Uniform"
+                   HorizontalAlignment="Center"/>
+
+            <!-- Card détails -->
+            <Border Background="White" CornerRadius="20"
+                    BoxShadow="0 4 16 0 #20000000" Padding="28">
+                <StackPanel Spacing="16">
+
+                    <TextBlock Text="Détail du produit" FontSize="22" FontWeight="Bold"
+                               Foreground="#2E7D32" HorizontalAlignment="Center"/>
+
+                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+                          HorizontalAlignment="Stretch">
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="ID :" Foreground="#666" Margin="0,0,16,12"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding MyProduct.Id}" FontWeight="Bold"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Nom :" Foreground="#666" Margin="0,0,16,12"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding MyProduct.Name}" FontWeight="Bold"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Catégorie :" Foreground="#666" Margin="0,0,16,12"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding MyProduct.Category}" FontWeight="Bold"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Prix :" Foreground="#666" Margin="0,0,16,12"/>
+                        <TextBlock Grid.Row="3" Grid.Column="1"
+                                   Text="{Binding MyProduct.Price, StringFormat={}{0:F2} €}"
+                                   FontWeight="Bold" Foreground="#F5A623"/>
+
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Description :" Foreground="#666"
+                                   Margin="0,0,16,0" VerticalAlignment="Top"/>
+                        <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding MyProduct.Description}"
+                                   TextWrapping="Wrap"/>
+
+                    </Grid>
+
+                    <!-- Boutons Modifier / Supprimer -->
+                    <StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Center" Margin="0,16,0,0">
+                        <Button Command="{Binding EditCommand}"
+                                Background="#388E3C" Foreground="White"
+                                CornerRadius="10" Padding="24,10">
+                            <TextBlock Text="Modifier" FontWeight="Bold"/>
+                        </Button>
+                        <Button Command="{Binding DeleteCommand}"
+                                Background="#D32F2F" Foreground="White"
+                                CornerRadius="10" Padding="24,10">
+                            <TextBlock Text="Supprimer" FontWeight="Bold"/>
+                        </Button>
+                    </StackPanel>
+
+                    <!-- Indicateur de chargement -->
+                    <ProgressBar IsIndeterminate="True"
+                                 IsVisible="{Binding IsBusy}"
+                                 Height="4" CornerRadius="2"
+                                 Foreground="#2E7D32"/>
+
+                    <!-- Message d'erreur -->
+                    <TextBlock Text="{Binding StatusMessage}"
+                               IsVisible="{Binding StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                               Foreground="#C62828"
+                               TextWrapping="Wrap" HorizontalAlignment="Center"
+                               FontSize="13" Margin="0,4,0,0"/>
+
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

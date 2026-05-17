@@ -1,0 +1,235 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MyProjectBase.ViewModels"
+             xmlns:mi="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="650"
+             x:Class="MyProjectBase.Views.AdminView"
+             x:DataType="vm:AdminViewModel"
+             x:Name="AdminPage">
+
+    <ScrollViewer Background="#F0FDF4">
+        <StackPanel Margin="24" Spacing="20">
+
+            <!-- Titre -->
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <mi:MaterialIcon Kind="ShieldAccountOutline" Width="32" Height="32" Foreground="#2E7D32"/>
+                <TextBlock Text="Administration des utilisateurs" FontSize="22"
+                           FontWeight="Bold" Foreground="#1A1A2E" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- Message succès -->
+            <Border Background="#E8F5E9" CornerRadius="8" Padding="12,8"
+                    IsVisible="{Binding ShowSuccess}">
+                <TextBlock Text="{Binding StatusMessage}" FontSize="13"
+                           Foreground="#2E7D32" FontWeight="SemiBold"/>
+            </Border>
+
+            <!-- Message erreur -->
+            <Border Background="#FFEBEE" CornerRadius="8" Padding="12,8"
+                    IsVisible="{Binding ShowError}">
+                <TextBlock Text="{Binding StatusMessage}" FontSize="13"
+                           Foreground="#C62828" FontWeight="SemiBold"/>
+            </Border>
+
+            <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}"
+                         Foreground="#2E7D32" Height="4"/>
+
+            <!-- Formulaire modification (visible seulement en mode édition) -->
+            <Border Background="White" CornerRadius="16" BoxShadow="0 4 16 0 #20000000"
+                    Padding="20" IsVisible="{Binding IsEditing}">
+                <StackPanel Spacing="14">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <mi:MaterialIcon Kind="AccountEdit" Width="22" Height="22" Foreground="#8B4513"/>
+                        <TextBlock Text="{Binding EditUsername, StringFormat='Modifier : {0}'}"
+                                   FontSize="16" FontWeight="SemiBold" Foreground="#8B4513"/>
+                    </StackPanel>
+
+                    <Grid ColumnDefinitions="*,12,*">
+                        <StackPanel Grid.Column="0" Spacing="4">
+                            <TextBlock Text="Prénom" FontSize="12" Foreground="#6B7280"/>
+                            <TextBox Text="{Binding EditFirstName}" Watermark="Prénom"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Spacing="4">
+                            <TextBlock Text="Nom" FontSize="12" Foreground="#6B7280"/>
+                            <TextBox Text="{Binding EditLastName}" Watermark="Nom"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Email *" FontSize="12" Foreground="#6B7280"/>
+                        <TextBox Text="{Binding EditEmail}" Watermark="email@exemple.com"/>
+                        <TextBlock Text="{Binding EditEmailError}" Foreground="Red" FontSize="12"
+                                   IsVisible="{Binding EditEmailError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                    </StackPanel>
+
+                    <Grid ColumnDefinitions="*,12,*">
+                        <StackPanel Grid.Column="0" Spacing="4">
+                            <TextBlock Text="Nouveau mot de passe (optionnel)" FontSize="12" Foreground="#6B7280"/>
+                            <TextBox Text="{Binding EditPassword}" PasswordChar="●"
+                                     Watermark="Laisser vide = inchangé"/>
+                            <TextBlock Text="{Binding EditPasswordError}" Foreground="Red" FontSize="12"
+                                       IsVisible="{Binding EditPasswordError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Spacing="4">
+                            <TextBlock Text="Rôle" FontSize="12" Foreground="#6B7280"/>
+                            <ComboBox ItemsSource="{Binding Roles}"
+                                      SelectedItem="{Binding EditRole}"
+                                      HorizontalAlignment="Stretch"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Button Command="{Binding SaveEditCommand}"
+                                Background="#8B4513" Foreground="White"
+                                CornerRadius="10" Padding="20,10">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <mi:MaterialIcon Kind="ContentSave" Width="18" Height="18"/>
+                                <TextBlock Text="Sauvegarder" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Command="{Binding CancelEditCommand}"
+                                Background="#757575" Foreground="White"
+                                CornerRadius="10" Padding="20,10">
+                            <TextBlock Text="Annuler" FontWeight="SemiBold"/>
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Formulaire création -->
+            <Border Background="White" CornerRadius="16" BoxShadow="0 4 16 0 #20000000" Padding="20"
+                    IsVisible="{Binding !IsEditing}">
+                <StackPanel Spacing="14">
+                    <TextBlock Text="Créer un nouvel utilisateur" FontSize="16"
+                               FontWeight="SemiBold" Foreground="#2E7D32"/>
+
+                    <Grid ColumnDefinitions="*,12,*">
+                        <StackPanel Grid.Column="0" Spacing="4">
+                            <TextBlock Text="Prénom" FontSize="12" Foreground="#6B7280"/>
+                            <TextBox Text="{Binding NewFirstName}" Watermark="Prénom"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Spacing="4">
+                            <TextBlock Text="Nom" FontSize="12" Foreground="#6B7280"/>
+                            <TextBox Text="{Binding NewLastName}" Watermark="Nom"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Email *" FontSize="12" Foreground="#6B7280"/>
+                        <TextBox Text="{Binding NewEmail}" Watermark="email@exemple.com"/>
+                        <TextBlock Text="{Binding NewEmailError}" Foreground="Red" FontSize="12"
+                                   IsVisible="{Binding NewEmailError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                    </StackPanel>
+
+                    <Grid ColumnDefinitions="*,12,*">
+                        <StackPanel Grid.Column="0" Spacing="4">
+                            <TextBlock Text="Mot de passe *" FontSize="12" Foreground="#6B7280"/>
+                            <TextBox Text="{Binding NewPassword}" PasswordChar="●" Watermark="Min. 6 caractères"/>
+                            <TextBlock Text="{Binding NewPasswordError}" Foreground="Red" FontSize="12"
+                                       IsVisible="{Binding NewPasswordError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Spacing="4">
+                            <TextBlock Text="Rôle" FontSize="12" Foreground="#6B7280"/>
+                            <ComboBox ItemsSource="{Binding Roles}"
+                                      SelectedItem="{Binding NewRole}"
+                                      HorizontalAlignment="Stretch"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Button Command="{Binding CreateUserCommand}"
+                            IsEnabled="{Binding !IsBusy}"
+                            Background="#2E7D32" Foreground="White"
+                            CornerRadius="10" Padding="20,10"
+                            HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <mi:MaterialIcon Kind="AccountPlus" Width="18" Height="18"/>
+                            <TextBlock Text="Créer l'utilisateur" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Border>
+
+            <!-- Liste des utilisateurs -->
+            <Border Background="White" CornerRadius="16" BoxShadow="0 4 16 0 #20000000" Padding="20">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Utilisateurs enregistrés" FontSize="16"
+                               FontWeight="SemiBold" Foreground="#1A1A2E"/>
+
+                    <ItemsControl ItemsSource="{Binding UserItems}" x:Name="UserList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:UserDisplayItem">
+                                <Border Background="#F9F9F9" CornerRadius="10"
+                                        Padding="16,12" Margin="0,0,0,8">
+                                    <Grid ColumnDefinitions="Auto,*,Auto,12,Auto">
+
+                                        <!-- Icône -->
+                                        <Border Grid.Column="0" Width="40" Height="40"
+                                                CornerRadius="20" Margin="0,0,12,0"
+                                                Background="#E8F5E9">
+                                            <mi:MaterialIcon Kind="AccountCircleOutline"
+                                                             Width="24" Height="24"
+                                                             Foreground="#2E7D32"
+                                                             HorizontalAlignment="Center"
+                                                             VerticalAlignment="Center"/>
+                                        </Border>
+
+                                        <!-- Infos -->
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                                <TextBlock Text="{Binding User.Username}"
+                                                           FontWeight="Bold" FontSize="14" Foreground="#1A1A2E"/>
+                                                <Border Background="#E8F5E9" CornerRadius="6" Padding="6,2">
+                                                    <TextBlock Text="{Binding User.Role}" FontSize="11"
+                                                               Foreground="#2E7D32" FontWeight="SemiBold"/>
+                                                </Border>
+                                            </StackPanel>
+                                            <TextBlock Text="{Binding User.Email}" FontSize="12" Foreground="#777"/>
+                                            <TextBlock FontSize="12" Foreground="#9E9E9E">
+                                                <TextBlock.Text>
+                                                    <MultiBinding StringFormat="{}{0} {1}">
+                                                        <Binding Path="User.FirstName"/>
+                                                        <Binding Path="User.LastName"/>
+                                                    </MultiBinding>
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                        </StackPanel>
+
+                                        <!-- Bouton Modifier -->
+                                        <Button Grid.Column="2"
+                                                Command="{Binding ((vm:AdminViewModel)DataContext).StartEditCommand, ElementName=UserList}"
+                                                CommandParameter="{Binding}"
+                                                Background="#2E7D32" Foreground="White"
+                                                CornerRadius="8" Padding="12,8">
+                                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                                <mi:MaterialIcon Kind="Pencil" Width="16" Height="16"/>
+                                                <TextBlock Text="Modifier" FontSize="12" FontWeight="SemiBold"/>
+                                            </StackPanel>
+                                        </Button>
+
+                                        <!-- Bouton Supprimer (caché pour son propre compte) -->
+                                        <Button Grid.Column="4"
+                                                Command="{Binding ((vm:AdminViewModel)DataContext).DeleteUserCommand, ElementName=UserList}"
+                                                CommandParameter="{Binding}"
+                                                IsVisible="{Binding CanDelete}"
+                                                Background="#F5A623" Foreground="White"
+                                                CornerRadius="8" Padding="12,8">
+                                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                                <mi:MaterialIcon Kind="TrashCanOutline" Width="16" Height="16"/>
+                                                <TextBlock Text="Supprimer" FontSize="12" FontWeight="SemiBold"/>
+                                            </StackPanel>
+                                        </Button>
+
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

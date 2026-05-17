@@ -1,0 +1,109 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:MyProjectBase.ViewModels"
+        xmlns:mi="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="650"
+        x:Class="MyProjectBase.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        x:Name="Main"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="FraisMart"
+        Width="1000" Height="650"
+        Background="#F4F6F9">
+
+    <Grid>
+        <!-- PAGE COMPLETE sans sidebar (Welcome) -->
+        <TransitioningContentControl Content="{Binding CurrentPage}"
+                                     IsVisible="{Binding !ShowSidebar}"/>
+
+        <!-- LAYOUT PRINCIPAL avec sidebar -->
+        <Grid ColumnDefinitions="220,*" IsVisible="{Binding ShowSidebar}">
+
+            <!-- SIDEBAR -->
+            <Border Grid.Column="0" Background="#2E7D32">
+                <Grid RowDefinitions="Auto,*,Auto">
+
+                    <!-- Logo + Utilisateur -->
+                    <StackPanel Grid.Row="0" Margin="0,30,0,20" Spacing="16">
+                        <StackPanel Orientation="Horizontal" Spacing="10"
+                                    HorizontalAlignment="Center">
+                            <mi:MaterialIcon Kind="StorefrontOutline"
+                                             Width="34" Height="34" Foreground="#F5A623"/>
+                            <TextBlock Text="FraisMart" FontSize="22" FontWeight="Bold"
+                                       Foreground="White" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <!-- Nom utilisateur connecté -->
+                        <Border Background="#1B5E20" CornerRadius="10" Padding="12,8" Margin="12,0">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <mi:MaterialIcon Kind="AccountCircle" Width="20" Height="20" Foreground="#A5D6A7"/>
+                                <TextBlock Text="{Binding CurrentUsername}" FontSize="13"
+                                           Foreground="White" FontWeight="SemiBold"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Navigation principale -->
+                    <StackPanel Grid.Row="1" Spacing="4">
+                        <Button Command="{Binding GoToCollectionCommand}"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Left"
+                                Background="Transparent" Foreground="White"
+                                CornerRadius="0" Padding="24,14">
+                            <StackPanel Orientation="Horizontal" Spacing="14">
+                                <mi:MaterialIcon Kind="HomeOutline" Width="22" Height="22" Foreground="#F5A623"/>
+                                <TextBlock Text="Accueil" FontSize="14"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Command="{Binding GoToFormCommand}"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Left"
+                                Background="Transparent" Foreground="White"
+                                CornerRadius="0" Padding="24,14">
+                            <StackPanel Orientation="Horizontal" Spacing="14">
+                                <mi:MaterialIcon Kind="PlusCircleOutline" Width="22" Height="22" Foreground="#F5A623"/>
+                                <TextBlock Text="Ajouter un produit" FontSize="14"/>
+                            </StackPanel>
+                        </Button>
+
+                        <!-- Bouton Administration (admin seulement) -->
+                        <Button Command="{Binding GoToAdminCommand}"
+                                IsVisible="{Binding IsAdmin}"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Left"
+                                Background="Transparent" Foreground="White"
+                                CornerRadius="0" Padding="24,14">
+                            <StackPanel Orientation="Horizontal" Spacing="14">
+                                <mi:MaterialIcon Kind="ShieldAccountOutline" Width="22" Height="22" Foreground="#F5A623"/>
+                                <TextBlock Text="Administration" FontSize="14"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                    <!-- Bouton Déconnexion en bas -->
+                    <Button Grid.Row="2" Command="{Binding LogoutCommand}"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Left"
+                            Background="#1B5E20" Foreground="White"
+                            CornerRadius="0" Padding="24,14" Margin="0,0,0,10">
+                        <StackPanel Orientation="Horizontal" Spacing="14">
+                            <mi:MaterialIcon Kind="LogoutVariant" Width="22" Height="22" Foreground="#F5A623"/>
+                            <TextBlock Text="Déconnexion" FontSize="14" Foreground="#F5A623"/>
+                        </StackPanel>
+                    </Button>
+
+                </Grid>
+            </Border>
+
+            <!-- CONTENU -->
+            <Border Grid.Column="1" Background="#F4F6F9" Padding="24">
+                <TransitioningContentControl Content="{Binding CurrentPage}"/>
+            </Border>
+
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,14 @@
+Id;Name;Category;Price;Description;Picture
+5400000000001;Tomate;Légumes;1.99;Tomates fraîches cultivées localement, idéales pour salades et sauces maison.;/Assets/tomate.jpg
+5400000000002;Banane;Fruits;1.59;Bananes mûres riches en potassium, idéales pour l'énergie au quotidien.;/Assets/banane.jpg
+5400000000003;Carotte;Légumes;1.29;Carottes fraîches croquantes, riches en vitamines A et en fibres naturelles.;/Assets/carotte.jpg
+5400000000004;Raisin;Fruits;3.99;Grappes de raisin noir sucré, idéales pour le dessert ou l'apéritif.;/Assets/raisin.jpg
+5400000000005;Pâtes;Épicerie;2.49;Pâtes artisanales de qualité supérieure, idéales pour tous vos plats italiens.;/Assets/pasta.jpg
+5400000000006;Leo Milka;Épicerie;1.89;Biscuit chocolat au lait Milka, une douceur croustillante pour petits et grands.;/Assets/leo.jpeg
+5400000000007;Coca-Cola;Boissons;1.49;Canette de Coca-Cola rafraîchissante, la boisson préférée du monde entier.;/Assets/coca.jpeg
+5400000000008;Lait Milbona;Laitier;0.99;Lait demi-écrémé belge de qualité, riche en calcium et vitamines essentielles.;/Assets/milk.jpeg
+5400000000009;Eau Spa Reine;Boissons;0.89;Eau minérale naturelle Spa Reine, pure et rafraîchissante, source des Ardennes.;/Assets/spa.jpg
+5400000000010;Compote Pom'Potes;Épicerie;2.29;Compote pomme abricot en gourde, idéale pour les enfants, sans sucres ajoutés.;/Assets/compote.jpeg
+5400000000011;Thon au Naturel;Épicerie;1.79;Thon en boîte au naturel, riche en protéines, idéal pour salades et sandwichs.;/Assets/thon.jpeg
+5400000000012;Kiwi;Fruits;2.19;Kiwis verts juteux et sucrés, riches en vitamine C et en fibres naturelles.;/Assets/kiwi.jpg
+5400000000013;Orange;Fruits;1.89;Oranges juteuses gorgées de soleil, idéales pour les jus frais et les desserts.;/Assets/orange.jpg
